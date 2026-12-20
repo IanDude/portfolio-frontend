@@ -1,7 +1,15 @@
+import { Outlet } from "react-router";
+import NavigationBar from "./components/ui/NavigationBar";
+import Footer from "./components/ui/Footer";
+
 function App() {
   return (
     <>
-      <h1 className="text-3xl font-bold underline text-blue-600">What the hell</h1>
+      <main className="flex flex-col h-screen w-screen bg-[#F8F0E3]">
+        <NavigationBar />
+        <Outlet />
+        <Footer />
+      </main>
     </>
   );
 }

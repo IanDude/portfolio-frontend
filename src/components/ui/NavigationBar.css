@@ -1,0 +1,23 @@
+/* Normal text */
+.custom-nav .rs-nav-item {
+  color: #64748b;
+}
+
+/* Hover */
+.custom-nav .rs-nav-item:hover {
+  color: #2563eb;
+  background-color: #eff6ff;
+}
+
+/* Active tab */
+.custom-nav .rs-nav-item.rs-nav-item-active {
+  color: #2563eb;
+  background-color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* Active tab hover */
+.custom-nav .rs-nav-item.rs-nav-item-active:hover {
+  color: #1d4ed8;
+  background-color: #eff6ff;
+}
