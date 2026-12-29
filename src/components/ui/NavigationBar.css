@@ -1,23 +1,47 @@
+/* Top bar, shared by the public site and the admin page */
+.top.rs-navbar {
+  background: var(--panel);
+  color: var(--text);
+  border-bottom: 2px solid var(--line);
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 50px;
+  padding: 6px 24px;
+}
+.top .rs-navbar-nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+.top .cta {
+  margin-left: auto;
+}
+
 /* Normal text */
-.custom-nav .rs-nav-item {
-  color: #64748b;
+.top .rs-navbar-item {
+  color: var(--text) !important;
+  background: transparent !important;
 }
 
 /* Hover */
-.custom-nav .rs-nav-item:hover {
-  color: #2563eb;
-  background-color: #eff6ff;
+.top .rs-navbar-item:hover {
+  color: var(--head) !important;
 }
 
-/* Active tab */
-.custom-nav .rs-nav-item.rs-nav-item-active {
-  color: #2563eb;
-  background-color: #ffffff;
-  border-color: #2563eb;
+/* Active page */
+.top .rs-navbar-item[data-active="true"] {
+  color: var(--head) !important;
+  font-weight: 700;
 }
 
-/* Active tab hover */
-.custom-nav .rs-nav-item.rs-nav-item-active:hover {
-  color: #1d4ed8;
-  background-color: #eff6ff;
+/* Phones: logo and button on the first row, links on the second */
+@media (max-width: 600px) {
+  .top .rs-navbar-nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top .rs-navbar-item {
+    padding-inline: 6px;
+  }
 }

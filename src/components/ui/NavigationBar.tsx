@@ -1,36 +1,38 @@
-import { useLocation, useNavigate, type Location, type NavigateFunction } from "react-router";
-import { Nav } from "rsuite";
+import { Link, useLocation } from "react-router";
+import { Button, Nav, Navbar } from "rsuite";
+import Logo from "./Logo";
 import "./NavigationBar.css";
 
+const links = [
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Projects" },
+  { to: "/blog", label: "Blog" },
+  { to: "/contact", label: "Contact" },
+];
+
 const NavigationBar: React.FC = () => {
-  const navigate: NavigateFunction = useNavigate();
-  const location: Location = useLocation();
+  const { pathname } = useLocation();
+  // Keeps "Blog" highlighted on /blog/some-post.
+  const section = `/${pathname.split("/")[1]}`;
   return (
-    <>
-      <header className="flex flex-row justify-between m-5 ">
-        <div className="flex flex-row gap-3">
-          <img alt="logo" />
-          <p>IDA</p>
-        </div>
-        <Nav activeKey={location.pathname} onSelect={(eventKey) => navigate(eventKey)} className="custom-nav">
-          <Nav.Item eventKey={"/"} className="text-sm">
-            Home
-          </Nav.Item>
-          <Nav.Item eventKey={"/about"} className="text-sm">
-            About
-          </Nav.Item>
-          <Nav.Item eventKey={"/projects"} className="text-sm">
-            Projects
-          </Nav.Item>
-          <Nav.Item eventKey={"/blog"} className="text-sm">
-            Blog
-          </Nav.Item>
-          <Nav.Item eventKey={"/contact"} className="text-sm">
-            Contact
-          </Nav.Item>
+    <header>
+      <Navbar className="top">
+        <Navbar.Brand as="div">
+          <Logo />
+        </Navbar.Brand>
+        <Nav activeKey={section}>
+          {links.map((link) => (
+            <Nav.Item key={link.to} as={Link} to={link.to} eventKey={link.to}>
+              {link.label}
+            </Nav.Item>
+          ))}
         </Nav>
-      </header>
-    </>
+        <Button className="cta" appearance="primary" as={Link} to="/contact">
+          Hire me
+        </Button>
+      </Navbar>
+    </header>
   );
 };
 export default NavigationBar;

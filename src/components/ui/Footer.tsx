@@ -1,19 +1,28 @@
-const Footer = () => {
+import { useRef } from "react";
+import { useNavigate } from "react-router";
+import SocialLinks from "./SocialLinks";
+
+const CLICKS_TO_UNLOCK = 5;
+
+const Footer: React.FC = () => {
+  const navigate = useNavigate();
+  const clicks = useRef(0);
+
+  // Hidden owner entrance: the login page only opens with this state, see Login.tsx.
+  const countClick = () => {
+    clicks.current += 1;
+    if (clicks.current < CLICKS_TO_UNLOCK) return;
+    clicks.current = 0;
+    navigate("/login", { state: { unlocked: true } });
+  };
+
   return (
-    <>
-      <footer className="flex flex-row justify-between w-full px-5">
-        <div className="flex flex-row gap-2">
-          <span>&copy;</span>
-          <span>Year</span>
-          <span>Ian Dudley Alojado</span>
-        </div>
-        <div className="flex flex-row gap-2">
-          <a href="">Github</a>
-          <a href="">LinkedIn</a>
-          <a href="">Email</a>
-        </div>
-      </footer>
-    </>
+    <footer className="foot">
+      <span className="select-none" onClick={countClick}>
+        &copy; {new Date().getFullYear()} Ian Dudley Alojado
+      </span>
+      <SocialLinks />
+    </footer>
   );
 };
 export default Footer;
