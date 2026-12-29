@@ -1,9 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link, useLoaderData } from "react-router";
 import PageMeta from "../components/common/PageMeta";
-import { Button, Col, Input, Panel, Row, Tag, TagGroup } from "rsuite";
+import { Button, Col, Input, Row, TagGroup } from "rsuite";
+import Card from "../components/ui/Card";
+import FilterTag from "../components/ui/FilterTag";
 import ImagePlaceholder from "../components/ui/ImagePlaceholder";
+import Label from "../components/ui/Label";
 import PostRow from "../components/ui/PostRow";
+import Section from "../components/ui/Section";
 import type { loadPosts } from "../loaders";
 import { pages } from "../site";
 
@@ -28,26 +32,26 @@ const Blog: React.FC = () => {
   return (
     <>
       <PageMeta {...pages.blog} />
-      <section className="wrap">
+      <Section>
         <h1>Blog</h1>
-        <p className="lead">Notes on what I am building and learning.</p>
+        <p className="mb-7 text-lg/normal">Notes on what I am building and learning.</p>
 
         {featured && (
-          <Panel bordered className="card mb">
+          <Card className="mb-4">
             <Row gutter={24}>
               <Col xs={24} md={10}>
                 <ImagePlaceholder height={220} label="Featured cover image" />
               </Col>
               <Col xs={24} md={14}>
-                <small className="lbl">Featured · {featured.date}</small>
+                <Label>Featured · {featured.date}</Label>
                 <h2>{featured.title}</h2>
                 <p>{featured.excerpt}</p>
-                <Button appearance="primary" as={Link} to={`/blog/${featured.slug}`} className="mt">
+                <Button appearance="primary" as={Link} to={`/blog/${featured.slug}`} className="mt-3.5">
                   Read post
                 </Button>
               </Col>
             </Row>
-          </Panel>
+          </Card>
         )}
 
         <Row gutter={24}>
@@ -56,31 +60,24 @@ const Blog: React.FC = () => {
             {list.map((p) => (
               <PostRow key={p.id} post={p} />
             ))}
-            <p className="pager">Page 1 of 1</p>
+            <p className="mt-7 text-center">Page 1 of 1</p>
           </Col>
           <Col xs={24} md={8}>
-            <Panel bordered className="card mt">
-              <small className="lbl">Search</small>
+            <Card className="mt-3.5">
+              <Label>Search</Label>
               <Input value={query} onChange={setQuery} placeholder="Search posts" aria-label="Search posts" />
-              <small className="lbl mt">Tags</small>
+              <Label className="mt-3.5">Tags</Label>
               <TagGroup>
                 {blogTags.map((t) => (
-                  <Tag
-                    key={t}
-                    className={t === tag ? "tag-filter tag-on" : "tag-filter"}
-                    as="button"
-                    type="button"
-                    aria-pressed={t === tag}
-                    onClick={() => setTag(t === tag ? null : t)}
-                  >
+                  <FilterTag key={t} active={t === tag} onClick={() => setTag(t === tag ? null : t)}>
                     {t}
-                  </Tag>
+                  </FilterTag>
                 ))}
               </TagGroup>
-            </Panel>
+            </Card>
           </Col>
         </Row>
-      </section>
+      </Section>
     </>
   );
 };

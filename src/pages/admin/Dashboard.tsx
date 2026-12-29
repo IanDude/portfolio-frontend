@@ -1,6 +1,9 @@
 import { Link, useLoaderData } from "react-router";
-import { Button, Col, Panel, Row, Table } from "rsuite";
+import { Button, Col, Row, Table } from "rsuite";
 import PageMeta from "../../components/common/PageMeta";
+import Card from "../../components/ui/Card";
+import Label from "../../components/ui/Label";
+import ListRow from "../../components/ui/ListRow";
 import { useMessages } from "../../components/common/useMessages";
 import type { loadDashboard } from "../../loaders";
 
@@ -8,6 +11,8 @@ const { Column, HeaderCell, Cell } = Table;
 
 // TODO: enable these buttons once there are forms and API calls for saving changes.
 const offline = "Not available yet";
+
+const rowAction = "mr-2.5 h-auto p-0 align-baseline text-[14px]";
 
 const Dashboard: React.FC = () => {
   const { projects, posts, career } = useLoaderData<typeof loadDashboard>();
@@ -24,7 +29,7 @@ const Dashboard: React.FC = () => {
   return (
     <>
       <PageMeta title="Admin | Ian Dudley Alojado" description="Admin Page" />
-      <div className="bar">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1>Dashboard</h1>
         <div>
           <Button appearance="primary" disabled title={offline}>
@@ -39,17 +44,17 @@ const Dashboard: React.FC = () => {
       <Row gutter={16}>
         {stats.map((s) => (
           <Col key={s.label} xs={12} md={6}>
-            <Panel bordered className="card mb">
-              <small className="lbl">{s.label}</small>
+            <Card className="mb-4">
+              <Label>{s.label}</Label>
               <h2>{s.value}</h2>
-            </Panel>
+            </Card>
           </Col>
         ))}
       </Row>
 
       <Row gutter={24}>
         <Col xs={24} md={15}>
-          <Panel bordered className="card mb" header="Projects">
+          <Card className="mb-4" header="Projects">
             <Table autoHeight data={projects.slice(0, 4)} rowHeight={52}>
               <Column flexGrow={2} minWidth={160}>
                 <HeaderCell>Title</HeaderCell>
@@ -65,13 +70,13 @@ const Dashboard: React.FC = () => {
               </Column>
               <Column flexGrow={1} minWidth={115}>
                 <HeaderCell>Actions</HeaderCell>
-                <Cell className="row-actions">
+                <Cell>
                   {() => (
                     <>
-                      <Button size="xs" appearance="link" disabled title={offline}>
+                      <Button size="xs" appearance="link" className={rowAction} disabled title={offline}>
                         Edit
                       </Button>
-                      <Button size="xs" appearance="link" disabled title={offline}>
+                      <Button size="xs" appearance="link" className={rowAction} disabled title={offline}>
                         Delete
                       </Button>
                     </>
@@ -79,27 +84,27 @@ const Dashboard: React.FC = () => {
                 </Cell>
               </Column>
             </Table>
-          </Panel>
+          </Card>
         </Col>
         <Col xs={24} md={9}>
-          <Panel bordered className="card mb" header="Unread messages">
+          <Card className="mb-4" header="Unread messages">
             {unread.map((m) => (
-              <div className="li" key={m.id}>
+              <ListRow key={m.id}>
                 <span>
                   <b>{m.sender}</b> · {m.preview}
                 </span>
                 <Link to="/admin/messages">Open</Link>
-              </div>
+              </ListRow>
             ))}
-          </Panel>
-          <Panel bordered className="card mb" header="Drafts">
+          </Card>
+          <Card className="mb-4" header="Drafts">
             {drafts.map((p) => (
-              <div className="li" key={p.id}>
+              <ListRow key={p.id}>
                 <span>{p.title}</span>
                 <Link to="/admin/posts">View</Link>
-              </div>
+              </ListRow>
             ))}
-          </Panel>
+          </Card>
         </Col>
       </Row>
     </>

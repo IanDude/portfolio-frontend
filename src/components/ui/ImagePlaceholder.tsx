@@ -5,7 +5,12 @@ interface ImagePlaceholderProps {
 
 const ImagePlaceholder = ({ height, label = "Image" }: ImagePlaceholderProps) => {
   return (
-    <div className="ph" style={{ height }} role="img" aria-label={label}>
+    <div
+      className="flex items-center justify-center border-2 border-dashed border-accent bg-panel text-center text-sm/normal"
+      style={{ height }}
+      role="img"
+      aria-label={label}
+    >
       {label}
     </div>
   );

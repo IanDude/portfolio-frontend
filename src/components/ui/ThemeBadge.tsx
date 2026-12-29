@@ -1,7 +1,7 @@
 // Shows the mode a click switches to: a moon in light mode, a sun in dark mode.
 const ThemeBadge = ({ dark }: { dark: boolean }) => {
   return (
-    <span className="theme-badge">
+    <span className="absolute -right-[3px] bottom-0 grid size-[17px] place-items-center rounded-full border-[1.5px] border-body bg-card text-body">
       <svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true">
         {dark ? (
           <g fill="currentColor" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">

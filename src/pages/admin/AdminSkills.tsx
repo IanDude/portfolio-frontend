@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
-import { Col, Panel, Row, Tag, TagGroup } from "rsuite";
+import { Col, Row, Tag, TagGroup } from "rsuite";
 import PageMeta from "../../components/common/PageMeta";
+import Card from "../../components/ui/Card";
 import type { loadSkills } from "../../loaders";
 
 const AdminSkills: React.FC = () => {
@@ -12,13 +13,13 @@ const AdminSkills: React.FC = () => {
       <Row gutter={16}>
         {skills.map((s) => (
           <Col key={s.group} xs={24} md={8}>
-            <Panel bordered className="card" header={`${s.group} (${s.items.length})`}>
+            <Card header={`${s.group} (${s.items.length})`}>
               <TagGroup>
                 {s.items.map((item) => (
                   <Tag key={item}>{item}</Tag>
                 ))}
               </TagGroup>
-            </Panel>
+            </Card>
           </Col>
         ))}
       </Row>

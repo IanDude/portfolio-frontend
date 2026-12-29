@@ -17,7 +17,7 @@ const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="foot">
+    <footer className="flex flex-wrap justify-between gap-2 border-t-2 border-line p-6 text-sm/normal">
       <span className="select-none" onClick={countClick}>
         &copy; {new Date().getFullYear()} Ian Dudley Alojado
       </span>

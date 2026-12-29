@@ -4,6 +4,7 @@ import PageMeta from "../components/common/PageMeta";
 import ArticleNav from "../components/ui/ArticleNav";
 import ArticleSections from "../components/ui/ArticleSections";
 import ImagePlaceholder from "../components/ui/ImagePlaceholder";
+import Label from "../components/ui/Label";
 import type { loadProject } from "../loaders";
 import { projectPage } from "../site";
 import type { ProjectSummary } from "../types";
@@ -20,28 +21,34 @@ const ProjectPage: React.FC = () => {
   return (
     <>
       <PageMeta {...projectPage(project)} />
-      <article className="wrap post">
+      <article className="mx-auto w-full max-w-3xl px-6 py-12">
         <Link to="/projects">← All projects</Link>
-        <small className="lbl mt">{project.category}</small>
-        <h1>{project.title}</h1>
-        <p className="lead">{project.summary}</p>
+        <Label className="mt-3.5">{project.category}</Label>
+        <h1 className="text-[clamp(28px,5vw,40px)]">{project.title}</h1>
+        <p className="mb-7 text-[17px]/[1.7]">{project.summary}</p>
         <Button appearance="primary" as="a" href={project.demoUrl}>
           Live demo
         </Button>{" "}
         <Button as="a" href={project.repoUrl}>
           GitHub
         </Button>
-        <dl className="facts">
+        <dl className="my-7 flex flex-wrap gap-x-10 gap-y-4">
           <div>
-            <dt className="lbl">My role</dt>
+            <Label as="dt" tight>
+              My role
+            </Label>
             <dd>{project.role}</dd>
           </div>
           <div>
-            <dt className="lbl">Timeline</dt>
+            <Label as="dt" tight>
+              Timeline
+            </Label>
             <dd>{project.timeline}</dd>
           </div>
           <div>
-            <dt className="lbl">Stack</dt>
+            <Label as="dt" tight>
+              Stack
+            </Label>
             <dd>
               <TagGroup>
                 {project.stack.map((tech) => (

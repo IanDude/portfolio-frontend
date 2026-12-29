@@ -1,1 +1,4 @@
+/* Later layers win: RSuite beats Tailwind's reset, theme.css beats RSuite, and Tailwind classes beat them all. */
+@layer theme, base, rsuite, components, utilities;
 @import "tailwindcss";
+@import "./theme.css";

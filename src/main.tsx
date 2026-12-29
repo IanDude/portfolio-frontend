@@ -1,8 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
-import "rsuite/dist/rsuite-no-reset.css";
-import "./theme.css";
+import "./rsuite.css";
 import App from "./App.tsx";
 import { createBrowserRouter, type DataRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";

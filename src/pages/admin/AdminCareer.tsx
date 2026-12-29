@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
-import { Panel, Table } from "rsuite";
+import { Table } from "rsuite";
 import PageMeta from "../../components/common/PageMeta";
+import Card from "../../components/ui/Card";
 import type { loadCareer } from "../../loaders";
 
 const { Column, HeaderCell, Cell } = Table;
@@ -11,7 +12,7 @@ const AdminCareer: React.FC = () => {
     <>
       <PageMeta title="Admin Career | Ian Dudley Alojado" description="Manage career entries" />
       <h1>Career</h1>
-      <Panel bordered className="card">
+      <Card>
         <Table autoHeight data={career} wordWrap="break-word">
           <Column flexGrow={1} minWidth={160}>
             <HeaderCell>Role</HeaderCell>
@@ -30,7 +31,7 @@ const AdminCareer: React.FC = () => {
             <Cell dataKey="summary" />
           </Column>
         </Table>
-      </Panel>
+      </Card>
     </>
   );
 };

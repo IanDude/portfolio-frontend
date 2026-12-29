@@ -1,8 +1,8 @@
 /* Top bar, shared by the public site and the admin page */
 .top.rs-navbar {
-  background: var(--panel);
-  color: var(--text);
-  border-bottom: 2px solid var(--line);
+  background: var(--color-panel);
+  color: var(--color-body);
+  border-bottom: 2px solid var(--color-line);
   flex-wrap: wrap;
   justify-content: flex-start;
   gap: 12px;
@@ -13,24 +13,21 @@
   display: flex;
   flex-wrap: wrap;
 }
-.top .cta {
-  margin-left: auto;
-}
 
 /* Normal text */
 .top .rs-navbar-item {
-  color: var(--text) !important;
-  background: transparent !important;
+  color: var(--color-body);
+  background: transparent;
 }
 
 /* Hover */
 .top .rs-navbar-item:hover {
-  color: var(--head) !important;
+  color: var(--color-head);
 }
 
 /* Active page */
 .top .rs-navbar-item[data-active="true"] {
-  color: var(--head) !important;
+  color: var(--color-head);
   font-weight: 700;
 }
 

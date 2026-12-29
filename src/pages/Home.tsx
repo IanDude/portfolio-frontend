@@ -1,9 +1,13 @@
 import PageMeta from "../components/common/PageMeta";
 import { Link, useLoaderData } from "react-router";
-import { Button, Col, Panel, Row, Tag, TagGroup } from "rsuite";
+import { Button, Col, Row, Tag, TagGroup } from "rsuite";
+import Card from "../components/ui/Card";
+import HeroTitle from "../components/ui/HeroTitle";
 import ImagePlaceholder from "../components/ui/ImagePlaceholder";
+import Label from "../components/ui/Label";
 import PostRow from "../components/ui/PostRow";
 import ProjectCard from "../components/ui/ProjectCard";
+import Section from "../components/ui/Section";
 import { profile, yearsOfExperience } from "../content";
 import type { loadHome } from "../loaders";
 import { pages } from "../site";
@@ -22,41 +26,41 @@ const Home: React.FC = () => {
   return (
     <>
       <PageMeta {...pages.home} />
-      <section className="wrap">
+      <Section>
         <Row gutter={40}>
           <Col xs={24} md={13}>
-            <small className="lbl">Backend-focused full-stack developer</small>
-            <h1 className="hero">
+            <Label>Backend-focused full-stack developer</Label>
+            <HeroTitle>
               I build <em>reliable backends</em> and the interfaces on top.
-            </h1>
-            <p className="lead">{profile.lead}</p>
+            </HeroTitle>
+            <p className="mb-7 text-lg/normal">{profile.lead}</p>
             <Button appearance="primary" size="lg" as={Link} to="/projects">
               View projects
             </Button>{" "}
             <Button size="lg" as="a" href="/resume.pdf">
               Download resume
             </Button>
-            <Row gutter={16} className="mt">
+            <Row gutter={16} className="mt-3.5">
               {stats.map((s) => (
                 <Col key={s.label} xs={8}>
-                  <Panel bordered className="card stat">
+                  <Card bodyProps={{ className: "phone:px-2 phone:py-3" }}>
                     <h2>{s.value}</h2>
-                    <small className="lbl">{s.label}</small>
-                  </Panel>
+                    <Label className="phone:mb-0 phone:text-[10px] phone:tracking-normal">{s.label}</Label>
+                  </Card>
                 </Col>
               ))}
             </Row>
           </Col>
           <Col xs={24} md={11}>
-            <Panel bordered className="card mt">
+            <Card className="mt-3.5">
               <ImagePlaceholder height={400} label="Main image" />
-            </Panel>
+            </Card>
           </Col>
         </Row>
-      </section>
+      </Section>
 
-      <section className="wrap">
-        <small className="lbl">Featured work</small>
+      <Section>
+        <Label>Featured work</Label>
         <Row gutter={24}>
           <Col xs={24} md={16}>
             {lead && <ProjectCard project={lead} size="large" />}
@@ -68,10 +72,10 @@ const Home: React.FC = () => {
           </Col>
         </Row>
         <Link to="/projects">All projects →</Link>
-      </section>
+      </Section>
 
-      <section className="wrap">
-        <small className="lbl">Tech stack</small>
+      <Section>
+        <Label>Tech stack</Label>
         <TagGroup>
           {techStack.map((t) => (
             <Tag key={t} size="lg">
@@ -79,28 +83,30 @@ const Home: React.FC = () => {
             </Tag>
           ))}
         </TagGroup>
-      </section>
+      </Section>
 
-      <section className="wrap">
-        <small className="lbl">Latest from the blog</small>
+      <Section>
+        <Label>Latest from the blog</Label>
         {posts
           .slice(0, 3)
           .map((p) => (
             <PostRow key={p.id} post={p} />
           ))}
-      </section>
+      </Section>
 
-      <section className="wrap">
-        <Panel bordered className="card cta-band">
-          <div>
-            <h2>Have a project in mind?</h2>
-            <p>Tell me what you are building and I will reply within two working days.</p>
+      <Section>
+        <Card>
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <div>
+              <h2>Have a project in mind?</h2>
+              <p>Tell me what you are building and I will reply within two working days.</p>
+            </div>
+            <Button appearance="primary" size="lg" as={Link} to="/contact">
+              Contact me
+            </Button>
           </div>
-          <Button appearance="primary" size="lg" as={Link} to="/contact">
-            Contact me
-          </Button>
-        </Panel>
-      </section>
+        </Card>
+      </Section>
     </>
   );
 };

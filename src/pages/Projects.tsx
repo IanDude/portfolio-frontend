@@ -1,8 +1,12 @@
 import { useMemo, useState } from "react";
 import PageMeta from "../components/common/PageMeta";
 import { Link, useLoaderData } from "react-router";
-import { Button, Col, Input, Panel, Row, Tag, TagGroup } from "rsuite";
+import { Button, Col, Input, Row, Tag, TagGroup } from "rsuite";
+import Card from "../components/ui/Card";
+import FilterTag from "../components/ui/FilterTag";
 import ImagePlaceholder from "../components/ui/ImagePlaceholder";
+import Label from "../components/ui/Label";
+import Section from "../components/ui/Section";
 import { categories } from "../content";
 import type { loadProjects } from "../loaders";
 import { pages } from "../site";
@@ -26,35 +30,28 @@ const Projects: React.FC = () => {
   return (
     <>
       <PageMeta {...pages.projects} />
-      <section className="wrap">
+      <Section>
         <h1>Projects</h1>
-        <p className="lead">APIs, full-stack apps and a few frontend experiments.</p>
+        <p className="mb-7 text-lg/normal">APIs, full-stack apps and a few frontend experiments.</p>
         <Row gutter={24}>
           <Col xs={24} md={7}>
-            <Panel bordered className="card mb">
-              <small className="lbl">Search</small>
+            <Card className="mb-4">
+              <Label>Search</Label>
               <Input value={query} onChange={setQuery} placeholder="Search projects" aria-label="Search projects" />
-              <small className="lbl mt">Category</small>
+              <Label className="mt-3.5">Category</Label>
               <TagGroup>
                 {categories.map((c) => (
-                  <Tag
-                    key={c}
-                    className={c === category ? "tag-filter tag-on" : "tag-filter"}
-                    as="button"
-                    type="button"
-                    aria-pressed={c === category}
-                    onClick={() => setCategory(c)}
-                  >
+                  <FilterTag key={c} active={c === category} onClick={() => setCategory(c)}>
                     {c}
-                  </Tag>
+                  </FilterTag>
                 ))}
               </TagGroup>
-            </Panel>
+            </Card>
           </Col>
           <Col xs={24} md={17}>
-            {visible.length === 0 && <Panel bordered className="card">No projects match your filters.</Panel>}
+            {visible.length === 0 && <Card>No projects match your filters.</Card>}
             {visible.map((p) => (
-              <Panel key={p.id} bordered className="card mb">
+              <Card key={p.id} className="mb-4">
                 <Row gutter={20}>
                   <Col xs={24} sm={8}>
                     <ImagePlaceholder height={130} label="Screenshot" />
@@ -64,27 +61,34 @@ const Projects: React.FC = () => {
                       <Link to={`/projects/${p.slug}`}>{p.title}</Link>
                     </h4>
                     <p>{p.summary}</p>
-                    <TagGroup className="mt">
+                    <TagGroup className="mt-3.5">
                       {p.stack.map((s) => (
                         <Tag key={s}>{s}</Tag>
                       ))}
                     </TagGroup>
-                    <Button appearance="primary" size="sm" as={Link} to={`/projects/${p.slug}`} aria-label={`View details of ${p.title}`}>
+                    <Button
+                      appearance="primary"
+                      size="sm"
+                      className="mt-3"
+                      as={Link}
+                      to={`/projects/${p.slug}`}
+                      aria-label={`View details of ${p.title}`}
+                    >
                       View details
                     </Button>{" "}
-                    <Button size="sm" as="a" href={p.demoUrl}>
+                    <Button size="sm" className="mt-3" as="a" href={p.demoUrl}>
                       Live demo
                     </Button>{" "}
-                    <Button size="sm" as="a" href={p.repoUrl}>
+                    <Button size="sm" className="mt-3" as="a" href={p.repoUrl}>
                       GitHub
                     </Button>
                   </Col>
                 </Row>
-              </Panel>
+              </Card>
             ))}
           </Col>
         </Row>
-      </section>
+      </Section>
     </>
   );
 };

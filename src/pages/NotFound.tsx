@@ -9,17 +9,20 @@ const NotFound: React.FC = () => {
   return (
     <>
       <PageMeta {...pages.notFound} />
-      <section className="wrap nf">
-        <div className="nf-code" aria-hidden="true">
+      <section className="mx-auto w-full max-w-[1160px] px-6 py-[clamp(48px,12vh,120px)] text-center">
+        <div
+          className="mb-6 flex items-center justify-center text-[clamp(110px,26vw,200px)]/none font-extrabold text-accent"
+          aria-hidden="true"
+        >
           <span>4</span>
-          <HoodedFigure className="nf-figure" />
+          <HoodedFigure className="nf-figure size-[1em]" />
           <span>4</span>
         </div>
         <h1>Page not found</h1>
-        <p className="lead">
-          I looked everywhere, but there is nothing at <code className="nf-path">{pathname}</code>
+        <p className="mb-7 text-lg/normal">
+          I looked everywhere, but there is nothing at <code className="wrap-anywhere text-head">{pathname}</code>
         </p>
-        <div className="nf-actions">
+        <div className="flex flex-wrap justify-center gap-3">
           <Button appearance="primary" size="lg" as={Link} to="/">
             Back to home
           </Button>

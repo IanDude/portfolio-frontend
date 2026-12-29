@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import Label from "./Label";
 
 interface NavTarget {
   to: string;
@@ -14,16 +15,16 @@ interface ArticleNavProps {
 
 const ArticleNav = ({ label, previous, next }: ArticleNavProps) => {
   return (
-    <nav className="post-nav" aria-label={label}>
+    <nav className="mt-12 flex flex-wrap justify-between gap-6 border-t-2 border-line pt-6" aria-label={label}>
       {previous && (
         <Link to={previous.to}>
-          <small className="lbl">← {previous.label}</small>
+          <Label tight>← {previous.label}</Label>
           {previous.title}
         </Link>
       )}
       {next && (
-        <Link className="post-older" to={next.to}>
-          <small className="lbl">{next.label} →</small>
+        <Link className="ml-auto text-right" to={next.to}>
+          <Label tight>{next.label} →</Label>
           {next.title}
         </Link>
       )}

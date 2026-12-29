@@ -1,7 +1,10 @@
 import PageMeta from "../components/common/PageMeta";
 import { useLoaderData } from "react-router";
-import { Button, Col, Panel, Row, Tag, TagGroup, Timeline } from "rsuite";
+import { Button, Col, Row, Tag, TagGroup, Timeline } from "rsuite";
+import Card from "../components/ui/Card";
 import ImagePlaceholder from "../components/ui/ImagePlaceholder";
+import Label from "../components/ui/Label";
+import Section from "../components/ui/Section";
 import SocialLinks from "../components/ui/SocialLinks";
 import { education, profile } from "../content";
 import type { loadAbout } from "../loaders";
@@ -12,20 +15,20 @@ const About: React.FC = () => {
   return (
     <>
       <PageMeta {...pages.about} />
-      <section className="wrap">
+      <Section>
         <Row gutter={32}>
           <Col xs={24} md={8}>
-            <Panel bordered className="card mb" style={{ textAlign: "center" }}>
+            <Card className="mb-4 text-center">
               <ImagePlaceholder height={240} label="Portrait photo" />
-              <h2 className="mt">Ian Dudley Alojado</h2>
+              <h2 className="mt-3.5">Ian Dudley Alojado</h2>
               <p>Backend-focused full-stack developer</p>
-              <Button appearance="primary" block as="a" href="/resume.pdf" className="mt">
+              <Button appearance="primary" block as="a" href="/resume.pdf" className="mt-3.5">
                 Download resume
               </Button>
-              <p className="mt small">
+              <p className="mt-3.5 text-sm/normal">
                 <SocialLinks />
               </p>
-            </Panel>
+            </Card>
           </Col>
           <Col xs={24} md={16}>
             <h1>About me</h1>
@@ -33,23 +36,23 @@ const About: React.FC = () => {
               <p key={paragraph}>{paragraph}</p>
             ))}
 
-            <small className="lbl mt">Skills</small>
+            <Label className="mt-3.5">Skills</Label>
             <Row gutter={16}>
               {skills.map((s) => (
                 <Col key={s.group} xs={24} sm={8}>
-                  <Panel bordered className="card mb">
-                    <small className="lbl">{s.group}</small>
+                  <Card className="mb-4">
+                    <Label>{s.group}</Label>
                     <TagGroup>
                       {s.items.map((item, i) => (
                         <Tag key={`${s.group}-${i}`}>{item}</Tag>
                       ))}
                     </TagGroup>
-                  </Panel>
+                  </Card>
                 </Col>
               ))}
             </Row>
 
-            <small className="lbl mt">Experience</small>
+            <Label className="mt-3.5">Experience</Label>
             <Timeline>
               {career.map((c) => (
                 <Timeline.Item key={c.id}>
@@ -60,14 +63,14 @@ const About: React.FC = () => {
               ))}
             </Timeline>
 
-            <small className="lbl">Education</small>
-            <Panel bordered className="card">
+            <Label>Education</Label>
+            <Card>
               <h4>{education.degree}</h4>
               <p>{education.school}</p>
-            </Panel>
+            </Card>
           </Col>
         </Row>
-      </section>
+      </Section>
     </>
   );
 };

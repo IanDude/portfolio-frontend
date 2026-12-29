@@ -1,6 +1,10 @@
 import { useState } from "react";
 import PageMeta from "../components/common/PageMeta";
-import { Button, Col, Form, Message, Panel, Row, Schema, Textarea } from "rsuite";
+import { Button, Col, Form, Message, Row, Schema, Textarea } from "rsuite";
+import Card from "../components/ui/Card";
+import HeroTitle from "../components/ui/HeroTitle";
+import Label from "../components/ui/Label";
+import Section from "../components/ui/Section";
 import { sendMessage } from "../api";
 import { contactMethods } from "../content";
 import { pages } from "../site";
@@ -38,26 +42,26 @@ const Contact: React.FC = () => {
   return (
     <>
       <PageMeta {...pages.contact} />
-      <section className="wrap">
+      <Section>
         <Row gutter={40}>
           <Col xs={24} md={12}>
-            <small className="lbl">Contact</small>
-            <h1 className="hero">
+            <Label>Contact</Label>
+            <HeroTitle>
               Let us build something <em>together</em>.
-            </h1>
-            <p className="lead">I reply within two working days. Tell me what you are building, your timeline and how I can help.</p>
+            </HeroTitle>
+            <p className="mb-7 text-lg/normal">I reply within two working days. Tell me what you are building, your timeline and how I can help.</p>
             {contactMethods.map((m) => (
-              <Panel key={m.label} bordered className="card mb">
-                <small className="lbl">{m.label}</small>
+              <Card key={m.label} className="mb-4">
+                <Label>{m.label}</Label>
                 <a href={m.href}>{m.value}</a>
-              </Panel>
+              </Card>
             ))}
             <Button as="a" href="/resume.pdf">
               Download resume
             </Button>
           </Col>
           <Col xs={24} md={12}>
-            <Panel bordered className="card">
+            <Card>
               <Form fluid model={model} formValue={value} onChange={(v) => setValue((current) => ({ ...current, ...v }))} onSubmit={submit}>
                 <Form.Group controlId="name">
                   <Form.Label>Name</Form.Label>
@@ -72,7 +76,7 @@ const Contact: React.FC = () => {
                   <Form.Control name="message" rows={6} accepter={Textarea} />
                 </Form.Group>
                 <input
-                  className="honeypot"
+                  className="absolute -left-[9999px]"
                   name="website"
                   value={value.website}
                   onChange={(event) => setValue((current) => ({ ...current, website: event.target.value }))}
@@ -84,20 +88,20 @@ const Contact: React.FC = () => {
                   Send message
                 </Button>
                 {status === "sent" && (
-                  <Message type="success" showIcon className="mt" role="status">
+                  <Message type="success" showIcon className="mt-3.5" role="status">
                     Thank you! Your message was sent.
                   </Message>
                 )}
                 {status === "failed" && (
-                  <Message type="error" showIcon className="mt" role="alert">
+                  <Message type="error" showIcon className="mt-3.5" role="alert">
                     Your message could not be sent. Please try again, or email me instead.
                   </Message>
                 )}
               </Form>
-            </Panel>
+            </Card>
           </Col>
         </Row>
-      </section>
+      </Section>
     </>
   );
 };

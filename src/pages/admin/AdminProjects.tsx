@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
-import { Panel, Table } from "rsuite";
+import { Table } from "rsuite";
 import PageMeta from "../../components/common/PageMeta";
+import Card from "../../components/ui/Card";
 import type { loadAllProjects } from "../../loaders";
 import type { ProjectSummary } from "../../types";
 
@@ -12,7 +13,7 @@ const AdminProjects: React.FC = () => {
     <>
       <PageMeta title="Admin Projects | Ian Dudley Alojado" description="Manage projects" />
       <h1>Projects</h1>
-      <Panel bordered className="card">
+      <Card>
         <Table autoHeight data={projects} wordWrap="break-word">
           <Column flexGrow={2} minWidth={150}>
             <HeaderCell>Title</HeaderCell>
@@ -35,7 +36,7 @@ const AdminProjects: React.FC = () => {
             <Cell dataKey="updated" />
           </Column>
         </Table>
-      </Panel>
+      </Card>
     </>
   );
 };

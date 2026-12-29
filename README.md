@@ -45,7 +45,7 @@ Then open http://localhost:5173. You don't need the API for this: in development
 | `src/loaders.ts` | What each page loads before it is shown |
 | `src/content.ts` | Fixed text: introduction, education, contact links |
 | `src/site.ts` | Title and description of every public page |
-| `src/theme.css` | Colors for both themes, layout and animations |
+| `src/theme.css` | Colors for both themes, changes to RSuite's components, animations. Everything else is styled with Tailwind classes |
 | `src/pages` | One file per page, with the dashboard in `admin` |
 | `src/context` | Sign-in state for the dashboard |
 | `src/components` | Shared pieces such as the navigation, cards and theme button |

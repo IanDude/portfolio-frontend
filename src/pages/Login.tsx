@@ -2,7 +2,9 @@ import { useState } from "react";
 import App from "../App";
 import PageMeta from "../components/common/PageMeta";
 import { Link, Navigate, useLocation } from "react-router";
-import { Button, Form, Message, Panel, Schema } from "rsuite";
+import { Button, Form, Message, Schema } from "rsuite";
+import Card from "../components/ui/Card";
+import HeroTitle from "../components/ui/HeroTitle";
 import LoadingBar from "../components/ui/LoadingBar";
 import Logo from "../components/ui/Logo";
 import { ApiError } from "../api/ApiError";
@@ -57,20 +59,20 @@ const Login: React.FC = () => {
   return (
     <>
       <PageMeta title="Login | Ian Dudley Alojado" description="Login Page" />
-      <div className="split">
-        <div className="side">
+      <div className="grid min-h-screen grid-cols-[repeat(auto-fit,minmax(320px,1fr))]">
+        <div className="flex flex-col justify-between gap-8 border-r-2 border-line bg-panel p-12 phone:border-r-0 phone:border-b-2 phone:px-6 phone:py-8">
           <Logo />
           <div>
-            <h1 className="hero">
+            <HeroTitle>
               Manage your <em>portfolio</em>.
-            </h1>
+            </HeroTitle>
             <p>Projects, posts, career entries, and messages in one place.</p>
           </div>
           <Link to="/">← Back to site</Link>
         </div>
-        <div className="formside">
-          <Panel bordered className="card" style={{ width: "100%", maxWidth: 400 }}>
-            <h2 className="mb">Owner login</h2>
+        <div className="flex items-center justify-center px-6 py-12">
+          <Card className="w-full max-w-[400px]">
+            <h2 className="mb-4">Owner login</h2>
             <Form fluid model={model} formValue={value} onChange={(v) => setValue(v as typeof value)} onSubmit={submit}>
               <Form.Group controlId="email">
                 <Form.Label>Email</Form.Label>
@@ -84,13 +86,13 @@ const Login: React.FC = () => {
                 Sign in
               </Button>
               {error && (
-                <Message type="error" showIcon className="mt" role="alert">
+                <Message type="error" showIcon className="mt-3.5" role="alert">
                   {error}
                 </Message>
               )}
-              <p className="mt small">Single owner account. No sign-up page.</p>
+              <p className="mt-3.5 text-sm/normal">Single owner account. No sign-up page.</p>
             </Form>
-          </Panel>
+          </Card>
         </div>
       </div>
     </>

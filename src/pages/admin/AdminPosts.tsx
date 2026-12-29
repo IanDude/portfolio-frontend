@@ -1,6 +1,7 @@
 import { useLoaderData } from "react-router";
-import { Panel, Table } from "rsuite";
+import { Table } from "rsuite";
 import PageMeta from "../../components/common/PageMeta";
+import Card from "../../components/ui/Card";
 import type { loadAllPosts } from "../../loaders";
 import type { PostSummary } from "../../types";
 
@@ -12,7 +13,7 @@ const AdminPosts: React.FC = () => {
     <>
       <PageMeta title="Admin Posts | Ian Dudley Alojado" description="Manage blog posts" />
       <h1>Posts</h1>
-      <Panel bordered className="card">
+      <Card>
         <Table autoHeight data={posts} wordWrap="break-word">
           <Column flexGrow={3} minWidth={220}>
             <HeaderCell>Title</HeaderCell>
@@ -31,7 +32,7 @@ const AdminPosts: React.FC = () => {
             <Cell dataKey="date" />
           </Column>
         </Table>
-      </Panel>
+      </Card>
     </>
   );
 };

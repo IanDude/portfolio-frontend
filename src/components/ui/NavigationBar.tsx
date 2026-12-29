@@ -16,7 +16,7 @@ const NavigationBar: React.FC = () => {
   // Keeps "Blog" highlighted on /blog/some-post.
   const section = `/${pathname.split("/")[1]}`;
   return (
-    <header>
+    <header className="sticky top-0 z-5">
       <Navbar className="top">
         <Navbar.Brand as="div">
           <Logo />
@@ -28,7 +28,7 @@ const NavigationBar: React.FC = () => {
             </Nav.Item>
           ))}
         </Nav>
-        <Button className="cta" appearance="primary" as={Link} to="/contact">
+        <Button className="ml-auto" appearance="primary" as={Link} to="/contact">
           Hire me
         </Button>
       </Navbar>

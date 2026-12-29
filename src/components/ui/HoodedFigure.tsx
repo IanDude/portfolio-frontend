@@ -13,7 +13,7 @@ const HoodedFigure = ({ className, size }: HoodedFigureProps) => {
       aria-hidden="true"
     >
       <path
-        className="lg-hood"
+        className="fill-panel stroke-body"
         d="M32 6 C 20 6 13 17 13 29 C 13 38 15 44 11 52 C 18 50 22 52 26 48 C 29 54 35 54 38 48 C 42 52 46 50 53 52 C 49 44 51 38 51 29 C 51 17 44 6 32 6 Z"
         strokeWidth="2.5"
         strokeLinejoin="round"

@@ -1,0 +1,2 @@
+/* In a layer of its own, so that Tailwind classes can restyle RSuite's components. See index.css for the order. */
+@import "rsuite/dist/rsuite-no-reset.css" layer(rsuite);
